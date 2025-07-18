@@ -4,6 +4,10 @@ This Brick Breaker game is developed using Flame, a versatile 2D game engine for
 
 The game is built following best practices as demonstrated in the ["Introduction to Flame with Flutter"](https://codelabs.developers.google.com/codelabs/flutter-flame-brick-breaker) by Brett Morgan, which serves as a foundational guide for integrating Flame's extensive functionalities with Flutter’s flexible UI capabilities.
 
+
+> ☕️ If this helps you learn faster, [buy me a coffee](https://www.buymeacoffee.com/dcfrancisco) 🙌
+
+
 ### Requirements
 
 Before you build and run the game, ensure your system meets the following requirements:
