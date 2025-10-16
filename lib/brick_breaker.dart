@@ -64,18 +64,26 @@ class BrickBreaker extends FlameGame
     playState = PlayState.playing;
     score.value = 0;
 
-    world.add(Ball(
+    world.add(
+      Ball(
         difficultyModifier: difficultyModifier,
         radius: ballRadius,
         position: size / 2,
-        velocity: Vector2((rand.nextDouble() - 0.5) * width, height * 0.2)
-            .normalized()
-          ..scale(height / 4)));
+        velocity: Vector2(
+          (rand.nextDouble() - 0.5) * width,
+          height * 0.2,
+        ).normalized()
+          ..scale(height / 4),
+      ),
+    );
 
-    world.add(Bat(
+    world.add(
+      Bat(
         size: Vector2(batWidth, batHeight),
         cornerRadius: const Radius.circular(ballRadius / 2),
-        position: Vector2(width / 2, height * 0.95)));
+        position: Vector2(width / 2, height * 0.95),
+      ),
+    );
 
     world.addAll([
       for (var i = 0; i < brickColors.length; i++)
@@ -98,8 +106,27 @@ class BrickBreaker extends FlameGame
   }
 
   @override
+  void onTapDown(TapDownInfo info) {
+    super.onTapDown(info);
+
+    if (playState != PlayState.playing) {
+      startGame();
+      return;
+    }
+
+    final tap = info.eventPosition.global;
+    final bats = world.children.query<Bat>();
+    if (bats.isEmpty) return;
+    final bat = bats.first;
+    final half = bat.size.x / 2;
+    bat.position.x = tap.x.clamp(half, width - half).toDouble();
+  }
+
+  @override
   KeyEventResult onKeyEvent(
-      KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    KeyEvent event,
+    Set<LogicalKeyboardKey> keysPressed,
+  ) {
     super.onKeyEvent(event, keysPressed);
     switch (event.logicalKey) {
       case LogicalKeyboardKey.arrowLeft:
